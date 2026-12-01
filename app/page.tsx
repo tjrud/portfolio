@@ -134,7 +134,8 @@ const sourceProjects = [
   { title: 'AI-Based Intersection Vehicle Counting & Monitoring System | Personal Project, 2026', bullets: ['Developed a YOLO-based video analysis system to detect, track, and count vehicles entering and exiting intersections', 'Improved counting accuracy under occlusion and nighttime conditions using BoT-SORT and ReID-based tracking', 'Built an integrated dashboard for analysis control, progress monitoring, and automated CSV result visualization'], href: 'https://intersection-vehicle-counter-dashbo.vercel.app/' },
 ];
 
-const sourceAwards = [
+const sourceAwards: Array<{ title: string; detail?: string }> = [
+  { title: '2026 제2회 SW창업 IR경진대회 최우수상' },
   { title: '2024 자율주행 자동차 경진대회, 대상', detail: '소형 자율주행 로봇, | 대전대학교 2024.04' },
   { title: '폭스바겐우리재단 씨:미 해커톤, 최우수상', detail: '자율주행 스케일카, | 폭스바겐우리재단 2025.07' },
   { title: '제 8회 국민대학교 자율주행 경진대회, 3등', detail: '자율주행 스케일카, | 국민대학교 2025.08' },
@@ -168,11 +169,11 @@ const sourceOtherActivities = [
   '제 1회 한양대학교 ERICA 자율주행 경진대회 주관 | 2025.10 ~ 2026.01',
   '2026년 청년창업유망팀 300 성장트랙 진행 중',
   '말레이시아 창업탐방, 2025.01.21 ~ 25',
-  'COSS-SCOUT 첨단기술 창업경진대회',
   '한양대 ERICA RC 멘토 활동',
 ];
 
 const verifiedEnglishTerms: Record<string, string> = {
+  '2026 제2회 SW창업 IR경진대회 최우수상': 'Excellence Award, 2nd Software Startup IR Competition (2026)',
   'B.S. in Artificial Intelligence (Expected Feb. 2027)': 'B.S. in Artificial Intelligence — Expected Feb. 2027',
   'B.S. in Computer and Information Communication Engineering': 'B.S. in Computer and Information Communication Engineering — Completed Feb. 2025',
   'Autonomous Driving and Flight Systems': 'Autonomous Ground and Aerial Systems',
@@ -233,7 +234,6 @@ const verifiedEnglishTerms: Record<string, string> = {
   '제 1회 한양대학교 ERICA 자율주행 경진대회 주관 | 2025.10 ~ 2026.01': 'Organizer, 1st Hanyang University ERICA Autonomous Driving Competition | Oct 2025–Jan 2026',
   '2026년 청년창업유망팀 300 성장트랙 진행 중': '2026 Promising Student Startup Team 300 — Growth Track | Ongoing',
   '말레이시아 창업탐방, 2025.01.21 ~ 25': 'Malaysia Startup Exploration Program | Jan 21–25, 2025',
-  'COSS-SCOUT 첨단기술 창업경진대회': 'COSS-SCOUT Advanced Technology Startup Competition',
   '한양대 ERICA RC 멘토 활동': 'Residential College Mentoring | Hanyang University ERICA',
 };
 
@@ -406,7 +406,7 @@ function FullArchive({ locale }: { locale: Locale }) {
       <CvSection id="full-skills" number="03" title={labels[2]}><div className="skill-table">{sourceSkills.map(([group, list]) => <div key={group}><strong>[ {text(group)} ]</strong><span>{text(list)}</span></div>)}</div></CvSection>
       <CvSection id="full-work" number="04" title={labels[3]}><div className="source-list">{sourceWork.map(item => <SourceDetail key={item.title} title={text(item.title)} meta={text(item.meta)} bullets={item.bullets.map(text)} />)}</div></CvSection>
       <CvSection id="full-projects" number="05" title={labels[4]}><div className="source-list">{sourceProjects.map(item => <SourceDetail key={item.title} title={text(item.title)} bullets={item.bullets.map(text)} href={item.href} />)}</div></CvSection>
-      <CvSection id="full-awards" number="06" title={labels[5]}><div className="source-list award-source-list">{sourceAwards.map(item => <SourceDetail key={item.title} title={text(item.title)} bullets={[text(item.detail)]} />)}</div></CvSection>
+      <CvSection id="full-awards" number="06" title={labels[5]}><div className="source-list award-source-list">{sourceAwards.map(item => <SourceDetail key={item.title} title={text(item.title)} bullets={item.detail ? [text(item.detail)] : undefined} />)}</div></CvSection>
       <CvSection id="full-other" number="07" title={labels[6]}><div className="source-list other-source-list">
         <SourceDetail title={text('Language Skills')} bullets={['TOEIC 935 | YBM | Dec 2024']} />
         <SourceDetail title={text('Extracurricular Work Experience')} bullets={['서울랜드 - 어트랙션, 2018.01 ~ 2018.05', 'Snowy Village - Manager, 2018.06 ~ 2019.06', 'K - Pop Karaoke - Bartender, 2019.07 ~ 2020.03', '국군화생방방호사령부 제 24특임대대(화생방특수임무단), 2021.03 ~ 2022.12'].map(text)} />
@@ -453,7 +453,7 @@ function InfoMode({ locale, setLocale, reset }: { locale: Locale; setLocale: (lo
       </CvSection>
 
       <CvSection id="awards" number="06" title={sections[5][1]}>
-        <div className="source-list award-source-list">{sourceAwards.map(item => <SourceDetail key={item.title} title={text(item.title)} bullets={[text(item.detail)]} />)}</div>
+        <div className="source-list award-source-list">{sourceAwards.map(item => <SourceDetail key={item.title} title={text(item.title)} bullets={item.detail ? [text(item.detail)] : undefined} />)}</div>
       </CvSection>
 
       <CvSection id="other" number="07" title={sections[6][1]}>
